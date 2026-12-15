@@ -15,18 +15,18 @@
     android: {
       fileName: 'TeacherMap_v1.0.apk',
       minOs: 'Android 8.0 - 15',
-      sizeBytes: 8911802,
-      sizeLabel: '8.50 MB',
-      sha256: 'd9b7ed79abc7993673e3a26ea29302b78c8e74dbf89566b97066debe477f6f13',
+      sizeBytes: 10303955,
+      sizeLabel: '9.83 MB',
+      sha256: 'e92d49f06474a2791f48ba91f37780faa4e455892bc50107b594ec9508f4885b',
       downloadUrl: 'downloads/TeacherMap_v1.0.apk'
     },
     windows: {
       fileName: 'TeacherMap_v1.0_x64.exe',
       minOs: 'Windows 7 SP1 - 11 (x64)',
       defenderClean: true,
-      sizeBytes: 15042048,
-      sizeLabel: '14.35 MB',
-      sha256: '9557fe8cc041e8bfa3ede6e653a9cb24750209f06a9cff419219a7b229782c08',
+      sizeBytes: 15327744,
+      sizeLabel: '14.62 MB',
+      sha256: '9374bcf3d74ea8b94931792b32a7c140ff65b6b8a10a2360742c4f5e5eb727cd',
       downloadUrl: 'downloads/TeacherMap_v1.0_x64.exe'
     }
   };
@@ -156,7 +156,7 @@
 
     var activeTheme = theme || getActiveTheme();
     var newSrc = btn.getAttribute('data-variant-src');
-    var fallbackSrc = btn.getAttribute('data-variant-fallback') || btn.getAttribute('data-variant-light') || '';
+    var fallbackSrc = btn.getAttribute('data-variant-light') || '';
     if (!newSrc) {
       newSrc = activeTheme === 'dark'
         ? btn.getAttribute('data-variant-dark')
@@ -262,6 +262,7 @@
     var header = document.getElementById('site-header');
     var toggleBtn = document.getElementById('nav-toggle');
     var drawer = document.getElementById('mobile-drawer');
+    var backdrop = document.getElementById('mobile-drawer-backdrop');
     var iconMenu = document.getElementById('nav-icon-menu');
     var iconClose = document.getElementById('nav-icon-close');
 
@@ -275,17 +276,36 @@
 
     if (!toggleBtn || !drawer) return;
 
-    function setDrawerOpen(isOpen) {
+    function setDrawerOpen(isOpen, options) {
+      var wasOpen = drawer.classList.contains('is-open');
       drawer.classList.toggle('is-open', isOpen);
+      if (backdrop) backdrop.classList.toggle('is-open', isOpen);
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
       toggleBtn.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
       if (iconMenu) iconMenu.style.display = isOpen ? 'none' : 'block';
       if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+
+      if (isOpen && !wasOpen) {
+        var firstFocusable = drawer.querySelector('a[href], button:not([disabled])');
+        if (firstFocusable && typeof firstFocusable.focus === 'function') {
+          firstFocusable.focus({ preventScroll: true });
+        }
+      } else if (!isOpen && wasOpen && options && options.restoreFocus) {
+        if (typeof toggleBtn.focus === 'function') {
+          toggleBtn.focus({ preventScroll: true });
+        }
+      }
     }
 
     toggleBtn.addEventListener('click', function () {
-      setDrawerOpen(!drawer.classList.contains('is-open'));
+      setDrawerOpen(!drawer.classList.contains('is-open'), { restoreFocus: true });
     });
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setDrawerOpen(false, { restoreFocus: true });
+      });
+    }
 
     drawer.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
@@ -294,7 +314,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1120 && drawer.classList.contains('is-open')) {
+      if (window.innerWidth > 1023 && drawer.classList.contains('is-open')) {
         setDrawerOpen(false);
       }
     });
@@ -305,10 +325,49 @@
       setDrawerOpen(false);
     });
 
+    var DRAWER_FOCUSABLE =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    function getDrawerFocusables() {
+      var list = [];
+      if (toggleBtn && !toggleBtn.disabled && (toggleBtn.offsetParent !== null || toggleBtn.getClientRects().length > 0)) {
+        list.push(toggleBtn);
+      }
+      var drawerNodes = Array.prototype.slice.call(drawer.querySelectorAll(DRAWER_FOCUSABLE));
+      for (var i = 0; i < drawerNodes.length; i++) {
+        var el = drawerNodes[i];
+        if (el.offsetParent !== null || el.getClientRects().length > 0) {
+          list.push(el);
+        }
+      }
+      return list;
+    }
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-        setDrawerOpen(false);
-        toggleBtn.focus();
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        setDrawerOpen(false, { restoreFocus: true });
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = getDrawerFocusables();
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var active = document.activeElement;
+        var inTrap = active === toggleBtn || drawer.contains(active);
+        if (e.shiftKey) {
+          if (!inTrap || active === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!inTrap || active === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -729,6 +788,157 @@
   }
 
   /* ------------------------------------------------------------------------
+     7. Post-Download Step-2 Reminder Toast
+     ------------------------------------------------------------------------ */
+  function initDownloadReminderToast() {
+    var downloadLinks = document.querySelectorAll('[data-download-link]');
+    if (!downloadLinks.length) return;
+
+    var toastEl = null;
+    var titleEl = null;
+    var textEl = null;
+    var hideTimer = null;
+
+    var REMINDERS = {
+      android: {
+        title: 'بدأ تحميل تطبيق أندرويد (APK)',
+        text: 'الخطوة التالية: افتح الملف المحمّل، وإذا طلب النظام الإذن فعّل «السماح من هذا المصدر» مرة واحدة ثم اضغط تثبيت.'
+      },
+      windows: {
+        title: 'بدأ تحميل نسخة ويندوز المحمولة (EXE)',
+        text: 'الخطوة التالية: شغّل الملف مباشرة بلا تثبيت؛ وإذا ظهرت نافذة Windows SmartScreen اضغط «معلومات إضافية» ثم «تشغيل على أي حال».'
+      }
+    };
+
+    function createSvgIcon(paths) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'icon-ltr');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.9');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < paths.length; i++) {
+        var spec = paths[i];
+        var node = document.createElementNS(ns, spec.tag);
+        for (var k in spec.attrs) {
+          if (Object.prototype.hasOwnProperty.call(spec.attrs, k)) {
+            node.setAttribute(k, spec.attrs[k]);
+          }
+        }
+        svg.appendChild(node);
+      }
+      return svg;
+    }
+
+    function hideToast() {
+      if (!toastEl) return;
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      toastEl.classList.remove('is-visible');
+      toastEl.setAttribute('hidden', '');
+    }
+
+    function ensureToast() {
+      if (toastEl) return toastEl;
+
+      toastEl = document.createElement('div');
+      toastEl.id = 'download-toast';
+      toastEl.className = 'download-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.setAttribute('hidden', '');
+
+      var iconBox = document.createElement('div');
+      iconBox.className = 'download-toast__icon';
+      iconBox.setAttribute('aria-hidden', 'true');
+      iconBox.appendChild(
+        createSvgIcon([
+          { tag: 'path', attrs: { d: 'M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5' } },
+          { tag: 'path', attrs: { d: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2' } }
+        ])
+      );
+
+      var body = document.createElement('div');
+      body.className = 'download-toast__body';
+
+      titleEl = document.createElement('div');
+      titleEl.className = 'download-toast__title';
+
+      textEl = document.createElement('p');
+      textEl.className = 'download-toast__text';
+
+      var guideLink = document.createElement('a');
+      guideLink.className = 'download-toast__link';
+      guideLink.setAttribute('href', '#install-guides');
+      guideLink.textContent = 'عرض خطوات التثبيت بالتفصيل';
+      guideLink.addEventListener('click', hideToast);
+
+      body.appendChild(titleEl);
+      body.appendChild(textEl);
+      body.appendChild(guideLink);
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'download-toast__close';
+      closeBtn.setAttribute('aria-label', 'إغلاق تذكير التثبيت');
+      closeBtn.appendChild(
+        createSvgIcon([
+          { tag: 'line', attrs: { x1: '6', y1: '6', x2: '18', y2: '18' } },
+          { tag: 'line', attrs: { x1: '18', y1: '6', x2: '6', y2: '18' } }
+        ])
+      );
+      closeBtn.addEventListener('click', hideToast);
+
+      toastEl.appendChild(iconBox);
+      toastEl.appendChild(body);
+      toastEl.appendChild(closeBtn);
+      document.body.appendChild(toastEl);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toastEl && toastEl.classList.contains('is-visible')) {
+          hideToast();
+        }
+      });
+
+      return toastEl;
+    }
+
+    function showReminder(platformKey) {
+      var info = REMINDERS[platformKey] || REMINDERS.android;
+      var el = ensureToast();
+      titleEl.textContent = info.title;
+      textEl.textContent = info.text;
+      el.removeAttribute('hidden');
+      window.requestAnimationFrame(function () {
+        el.classList.add('is-visible');
+      });
+
+      var liveRegion = document.getElementById('site-live-region');
+      if (liveRegion) {
+        liveRegion.textContent = info.title + ' — ' + info.text;
+      }
+
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(hideToast, 9500);
+    }
+
+    downloadLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var platformKey = link.getAttribute('data-download-link');
+        if (platformKey === 'android' || platformKey === 'windows') {
+          showReminder(platformKey);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
@@ -738,6 +948,7 @@
     initLightbox();
     initFaq();
     initCopyShaButtons();
+    initDownloadReminderToast();
     loadReleaseMeta();
   });
 })();
