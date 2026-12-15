@@ -15,18 +15,18 @@
     android: {
       fileName: 'TeacherMap_v1.0.apk',
       minOs: 'Android 8.0 - 15',
-      sizeBytes: 10303955,
-      sizeLabel: '9.83 MB',
-      sha256: 'e92d49f06474a2791f48ba91f37780faa4e455892bc50107b594ec9508f4885b',
+      sizeBytes: 10341746,
+      sizeLabel: '9.86 MB',
+      sha256: '9a4cbbd56f21920a202299de7c86516e59bc642d8e76063cb4c3810c3b9387fa',
       downloadUrl: 'downloads/TeacherMap_v1.0.apk'
     },
     windows: {
       fileName: 'TeacherMap_v1.0_x64.exe',
       minOs: 'Windows 7 SP1 - 11 (x64)',
       defenderClean: true,
-      sizeBytes: 15327744,
-      sizeLabel: '14.62 MB',
-      sha256: '9374bcf3d74ea8b94931792b32a7c140ff65b6b8a10a2360742c4f5e5eb727cd',
+      sizeBytes: 15526400,
+      sizeLabel: '14.81 MB',
+      sha256: '6233e6b8ca1667a3ba4a1ab5676369517cb7619ddb79bd7e068059e79b1ee7b5',
       downloadUrl: 'downloads/TeacherMap_v1.0_x64.exe'
     }
   };
@@ -925,7 +925,7 @@
       }
 
       if (hideTimer) window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(hideToast, 9500);
+      hideTimer = window.setTimeout(hideToast, 14000);
     }
 
     downloadLinks.forEach(function (link) {
