@@ -43,8 +43,8 @@
 <!-- DOWNLOAD_TABLE_START -->
 | المنصة | الملف | الإصدار | التوافق | الحجم | الحالة | بصمة التحقق `SHA-256` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **أندرويد (Android)** | [`TeacherMap_v1.0.apk`](./downloads/TeacherMap_v1.0.apk) | `1.0` (`versionCode 1`) | `Android 8.0 - 15` (`minSdk 26`, `targetSdk 35`) | `8.50 MB` (`8,911,802` bytes) | نسخة رسمية موقّعة مع خرائط السويداء المدمجة | `d9b7ed79abc7993673e3a26ea29302b78c8e74dbf89566b97066debe477f6f13` |
-| **ويندوز (Windows)** | [`TeacherMap_v1.0_x64.exe`](./downloads/TeacherMap_v1.0_x64.exe) | `1.0` (`FileVersion 1.0.0.0`) | `Windows 7 SP1 - 11 (x64)` | `14.35 MB` (`15,042,048` bytes) | ملف محمول واحد · مفحوص بـ `Microsoft Defender` (`0 threats`) | `9557fe8cc041e8bfa3ede6e653a9cb24750209f06a9cff419219a7b229782c08` |
+| **أندرويد (Android)** | [`TeacherMap_v1.0.apk`](./downloads/TeacherMap_v1.0.apk) | `1.0` (`versionCode 1`) | `Android 8.0 - 15` (`minSdk 26`, `targetSdk 35`) | `9.83 MB` (`10,303,955` bytes) | نسخة رسمية موقّعة مع خرائط السويداء المدمجة | `e92d49f06474a2791f48ba91f37780faa4e455892bc50107b594ec9508f4885b` |
+| **ويندوز (Windows)** | [`TeacherMap_v1.0_x64.exe`](./downloads/TeacherMap_v1.0_x64.exe) | `1.0` (`FileVersion 1.0.0.0`) | `Windows 7 SP1 - 11 (x64)` | `14.62 MB` (`15,327,744` bytes) | ملف محمول واحد · مفحوص بـ `Microsoft Defender` (`0 threats`) | `9374bcf3d74ea8b94931792b32a7c140ff65b6b8a10a2360742c4f5e5eb727cd` |
 <!-- DOWNLOAD_TABLE_END -->
 
 يمكن أيضاً الدخول مباشرة من أي متصفح حديث عبر نسخة الويب: https://teacher-map.pages.dev
