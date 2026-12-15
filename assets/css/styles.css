@@ -703,6 +703,10 @@ ol {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
 }
 
+[data-theme="dark"] .brand-lockup__mark {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .brand-lockup__text {
   display: flex;
   flex-direction: column;
@@ -797,6 +801,20 @@ ol {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+.mobile-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--tm-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.mobile-drawer-backdrop.is-open {
+  display: block;
 }
 
 .mobile-drawer.is-open {
@@ -1048,9 +1066,13 @@ ol {
 
 .desktop-frame__title {
   font-family: 'Inter', sans-serif;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .desktop-frame__screen {
@@ -1187,8 +1209,14 @@ ol {
 }
 
 .showcase-zoom-trigger:focus-visible {
-  outline: 2px solid var(--tm-brand);
-  outline-offset: 4px;
+  outline: 3px solid var(--tm-brand);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px var(--tm-brand);
+}
+
+.showcase-visual .showcase-zoom-trigger:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-lg);
 }
 
 /* ==========================================================================
@@ -1556,7 +1584,7 @@ ol {
   border: 1px solid var(--tm-border);
   border-radius: var(--radius-lg);
   padding: 26px 20px;
-  min-height: 420px;
+  min-height: 440px;
   min-width: 0;
   width: 100%;
 }
@@ -1583,7 +1611,8 @@ ol {
 }
 
 .showcase-phone-frame {
-  width: min(260px, 100%);
+  width: fit-content;
+  max-width: min(230px, 100%);
   background-color: #0B1120;
   border: 2px solid var(--tm-frame-border);
   border-radius: 30px;
@@ -1592,8 +1621,11 @@ ol {
 }
 
 .showcase-phone-frame img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: min(460px, 68dvh);
   height: auto;
+  margin-inline: auto;
   border-radius: 22px;
   border: 1px solid #24324D;
   display: block;
@@ -1906,7 +1938,7 @@ ol {
 }
 
 .sha-bar__label {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tm-ink-muted);
 }
@@ -2230,6 +2262,11 @@ ol {
 }
 
 .faq-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  vertical-align: middle;
   color: var(--tm-brand-text);
   font-weight: 700;
   text-decoration: underline;
@@ -2348,7 +2385,9 @@ ol {
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
+  padding-inline: 4px;
   font-size: 14px;
   font-weight: 500;
   color: var(--tm-ink-secondary);
@@ -2505,9 +2544,149 @@ ol {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (<= 1120px | <= 768px | <= 440px | <= 375px)
+   Post-Download Step-2 Reminder Toast
    ========================================================================== */
-@media (max-width: 1120px) {
+.download-toast {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 20px;
+  z-index: 180;
+  width: min(420px, calc(100vw - 28px));
+  background-color: var(--tm-surface);
+  color: var(--tm-ink);
+  border: 1px solid var(--tm-brand-border);
+  border-inline-start: 4px solid var(--tm-brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--tm-header-shadow);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease),
+              visibility var(--dur-base) var(--ease);
+}
+
+.download-toast[hidden] {
+  display: none;
+}
+
+.download-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.download-toast__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--tm-brand-soft);
+  border: 1px solid var(--tm-brand-border);
+  color: var(--tm-brand-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.download-toast__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.download-toast__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.download-toast__title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tm-ink);
+  line-height: 1.4;
+}
+
+.download-toast__text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--tm-ink-secondary);
+}
+
+.download-toast__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tm-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.download-toast__link:hover {
+  color: var(--tm-brand);
+}
+
+.download-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--tm-well);
+  border: 1px solid var(--tm-border);
+  color: var(--tm-ink);
+  flex-shrink: 0;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.download-toast__close:hover {
+  border-color: var(--tm-brand);
+  color: var(--tm-brand-text);
+}
+
+.download-toast__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (<= 1023px | <= 767px | <= 440px | <= 375px | short)
+   ========================================================================== */
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    padding: 8px 9px;
+    font-size: 13.5px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .theme-toggle-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1023px) {
   .nav-links,
   .nav-actions {
     display: none;
@@ -2565,7 +2744,7 @@ ol {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   :root {
     --nav-height: 68px;
   }
@@ -2804,7 +2983,7 @@ ol {
   }
 
   .brand-lockup__sub {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .section-eyebrow {
@@ -2883,8 +3062,17 @@ ol {
     font-size: 13.5px;
   }
 
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
   .tab-btn {
-    flex: 1 1 100%;
+    flex: none;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .status-badge {
@@ -2897,6 +3085,13 @@ ol {
 
   .lightbox__body {
     padding: 12px;
+  }
+
+  .download-toast {
+    inset-inline: 14px;
+    bottom: 14px;
+    width: auto;
+    padding: 12px 14px;
   }
 }
 
@@ -2920,6 +3115,93 @@ ol {
 
   .nav-mobile-controls {
     gap: 6px;
+  }
+
+  .hero-phone-overlay {
+    width: 28%;
+    min-width: 76px;
+    max-width: 92px;
+  }
+
+  .matrix-table td[data-col-label] {
+    gap: 6px 8px;
+  }
+
+  .status-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-height: 500px) {
+  .lightbox {
+    padding: 8px;
+  }
+
+  .lightbox__dialog {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .lightbox__bar {
+    padding: 8px 14px;
+  }
+
+  .lightbox__body {
+    padding: 8px;
+    align-items: flex-start;
+  }
+
+  .lightbox__img {
+    max-height: calc(92dvh - 72px);
+    margin: auto;
+  }
+
+  .showcase-visual {
+    min-height: 240px;
+  }
+
+  .showcase-phone-frame img {
+    max-height: calc(100dvh - 120px);
+  }
+}
+
+@media (max-height: 480px) {
+  :root {
+    --nav-height: 56px;
+  }
+
+  .hero {
+    padding-block: 16px 28px;
+  }
+
+  .section-eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(22px, 3vw, 32px);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 560px) {
+  .hero-ctas {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .hero-ctas .btn {
+    width: auto;
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13.5px;
   }
 }
 
