@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "androidVersionCode": 1,
+  "defenderClean": true,
+  "releaseDate": "2026-12-15",
+  "updatedAt": "2026-12-15T02:53:29Z",
+  "webUrl": "https://teacher-map.pages.dev",
+  "android": {
+    "fileName": "TeacherMap_v1.0.apk",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "minSdk": 26,
+    "targetSdk": 35,
+    "minOs": "Android 8.0 - 15",
+    "sizeBytes": 8911802,
+    "sizeLabel": "8.50 MB",
+    "sha256": "d9b7ed79abc7993673e3a26ea29302b78c8e74dbf89566b97066debe477f6f13",
+    "downloadUrl": "downloads/TeacherMap_v1.0.apk"
+  },
+  "windows": {
+    "fileName": "TeacherMap_v1.0_x64.exe",
+    "fileVersion": "1.0.0.0",
+    "productVersion": "1.0",
+    "minOs": "Windows 7 SP1 - 11 (x64)",
+    "portable": true,
+    "defenderClean": true,
+    "defenderThreats": 0,
+    "sizeBytes": 15042048,
+    "sizeLabel": "14.35 MB",
+    "sha256": "9557fe8cc041e8bfa3ede6e653a9cb24750209f06a9cff419219a7b229782c08",
+    "downloadUrl": "downloads/TeacherMap_v1.0_x64.exe"
+  }
+}
