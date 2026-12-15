@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F8F6">
+  <title>Teacher Map — الإصدار 1.0 | نظام التوزيع الميداني والمحاسبة لأندرويد وويندوز</title>
+  <meta name="description" content="الموقع الرسمي لتحميل نظام Teacher Map الإصدار 1.0 لشركات التوزيع والمستودعات: فوترة سريعة بلمسة واحدة، طباعة بلوتوث حرارية 58/80mm، خرائط السويداء المدمجة دون إنترنت، محاسبة بالليرة السورية والدولار، ومزامنة سحابية تلقائية لأندرويد وويندوز والويب.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SY">
+  <meta property="og:url" content="https://dani-albitar.github.io/teacher-map/">
+  <meta property="og:title" content="Teacher Map — الإصدار 1.0 | نظام التوزيع الميداني والمحاسبة">
+  <meta property="og:description" content="فوترة ميدانية بلمسة واحدة، طباعة حرارية عبر البلوتوث، خرائط السويداء المتجهية دون إنترنت، ومحاسبة مزدوجة العملة بالليرة والدولار — تحميل مباشر لأندرويد وويندوز.">
+  <meta property="og:image" content="https://dani-albitar.github.io/teacher-map/assets/brand/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/brand/icon-192.png">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('teachermap_site_theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D16' : '#F7F8F6');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">الانتقال إلى المحتوى الرئيسي</a>
+  <div id="site-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================================
+       1. Sticky Top Navigation Bar
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="Teacher Map — الصفحة الرئيسية">
+          <img
+            class="brand-lockup__mark"
+            src="./assets/brand/logo-a.svg"
+            alt=""
+            width="38"
+            height="38">
+          <span class="brand-lockup__text">
+            <bdi dir="ltr" class="brand-lockup__name ltr-iso">Teacher Map</bdi>
+            <span class="brand-lockup__sub">نظام التوزيع والمحاسبة</span>
+          </span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-links">
+            <li><a href="#features">المزايا</a></li>
+            <li><a href="#showcase">الواجهات</a></li>
+            <li><a href="#roles">المدير والمندوب</a></li>
+            <li><a href="#download">التحميل والتثبيت</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle-nav"
+            type="button"
+            class="theme-toggle-btn"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span data-theme-label>الوضع الداكن</span>
+          </button>
+
+          <a href="#download" class="btn btn-primary btn-sm">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>تحميل الإصدار <bdi dir="ltr" class="ltr-iso" data-meta="version">1.0</bdi></span>
+          </a>
+        </div>
+
+        <div class="nav-mobile-controls">
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            class="theme-toggle-btn theme-toggle-btn--icon"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="فتح القائمة">
+            <svg id="nav-icon-menu" class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+            </svg>
+            <svg id="nav-icon-close" class="icon-ltr" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="قائمة الجوال">
+      <ul class="mobile-drawer__links">
+        <li><a href="#features">المزايا</a></li>
+        <li><a href="#showcase">الواجهات</a></li>
+        <li><a href="#roles">المدير والمندوب</a></li>
+        <li><a href="#download">التحميل والتثبيت</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <button
+          id="theme-toggle-drawer"
+          type="button"
+          class="theme-toggle-btn theme-toggle-btn--drawer"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="التبديل إلى الوضع الداكن">
+          <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="M4.93 4.93l1.41 1.41"/>
+            <path d="M17.66 17.66l1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="M6.34 17.66l-1.41 1.41"/>
+            <path d="M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span data-theme-label-long>التبديل إلى الوضع الداكن</span>
+        </button>
+
+        <a href="./downloads/TeacherMap_v1.0.apk" download="TeacherMap_v1.0.apk" data-download-link="android" class="btn btn-primary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+            <path d="M10 18h4"/>
+          </svg>
+          <span>تحميل للموبايل — أندرويد <bdi dir="ltr" class="ltr-iso">APK</bdi></span>
+        </a>
+
+        <a href="./downloads/TeacherMap_v1.0_x64.exe" download="TeacherMap_v1.0_x64.exe" data-download-link="windows" class="btn btn-dark-solid">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <path d="M8 20h8"/>
+            <path d="M12 16v4"/>
+          </svg>
+          <span>تحميل للابتوب — ويندوز <bdi dir="ltr" class="ltr-iso">EXE</bdi></span>
+        </a>
+
+        <a href="https://teacher-map.pages.dev" target="_blank" rel="noopener noreferrer" data-web-link class="btn btn-secondary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3a14 14 0 0 1 0 18"/>
+            <path d="M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+          <span>فتح نسخة الويب المباشرة</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. Asymmetric Split Hero + Dual-Device Real Stage
+         ==================================================================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>نظام التوزيع الميداني والمحاسبة — الإصدار <bdi dir="ltr" class="ltr-iso" data-meta="version">1.0</bdi></span>
+            </div>
+
+            <h1 class="hero-title">
+              أدِر فريقك الميداني وحساباتك
+              <span class="hero-title__accent">بسرعة فائقة</span>
+              وعمل كامل دون إنترنت
+            </h1>
+
+            <p class="hero-subtitle">
+              يجمع <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> الفوترة السريعة بلمسة واحدة، الطباعة الحرارية عبر البلوتوث (<bdi dir="ltr" class="ltr-iso">58/80mm</bdi>)، خرائط السويداء المتجهية المدمجة وخطوط السير، ومحاسبة الليرة السورية والدولار في منظومة واحدة لأجهزة أندرويد والكمبيوتر — تعمل بثبات تام دون إنترنت وتتزامن تلقائياً فور عودة الاتصال.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                href="./downloads/TeacherMap_v1.0.apk"
+                download="TeacherMap_v1.0.apk"
+                data-download-link="android"
+                class="btn btn-primary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                  <path d="M10 18h4"/>
+                </svg>
+                <span>تحميل للموبايل — أندرويد <bdi dir="ltr" class="ltr-iso">APK</bdi></span>
+              </a>
+
+              <a
+                href="./downloads/TeacherMap_v1.0_x64.exe"
+                download="TeacherMap_v1.0_x64.exe"
+                data-download-link="windows"
+                class="btn btn-dark-solid">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M8 20h8"/>
+                  <path d="M12 16v4"/>
+                </svg>
+                <span>تحميل للابتوب — ويندوز <bdi dir="ltr" class="ltr-iso">EXE</bdi></span>
+              </a>
+            </div>
+
+            <div class="hero-web-row">
+              <a
+                href="https://teacher-map.pages.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-web-link
+                class="hero-web-link">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h18"/>
+                  <path d="M12 3a14 14 0 0 1 0 18"/>
+                  <path d="M12 3a14 14 0 0 0 0 18"/>
+                </svg>
+                <span>فتح نسخة الويب المباشرة · <bdi dir="ltr" class="ltr-iso">teacher-map.pages.dev</bdi></span>
+              </a>
+            </div>
+
+            <!-- Release Trust Card hydrated from ./downloads/release-meta.json -->
+            <div class="hero-trust-card" aria-label="ملخص الإصدار الرسمي">
+              <div class="hero-meta-row">
+                <span class="meta-chip">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/>
+                    <path d="M12 12l8-4.5M12 12v10M12 12L4 7.5"/>
+                  </svg>
+                  <span>الإصدار</span>
+                  <strong class="ltr-iso" data-meta="version">1.0</strong>
+                </span>
+
+                <span class="meta-chip">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                    <path d="M10 18h4"/>
+                  </svg>
+                  <span>أندرويد</span>
+                  <strong class="ltr-iso" data-android="sizeLabel">8.50 MB</strong>
+                </span>
+
+                <span class="meta-chip">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <path d="M8 20h8"/>
+                    <path d="M12 16v4"/>
+                  </svg>
+                  <span>ويندوز</span>
+                  <strong class="ltr-iso" data-windows="sizeLabel">14.35 MB</strong>
+                </span>
+              </div>
+
+              <div class="verified-strip">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>حزم رسمية موقّعة ومفحوصة مع بصمة <bdi dir="ltr" class="ltr-iso">SHA-256</bdi> — تحميل مباشر من الموقع</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual-Device Real App Stage (Windows Manager + Overlapping Android Driver) -->
+          <div class="hero-visual">
+            <div class="dual-device-stage">
+              <div class="desktop-frame">
+                <div class="desktop-frame__bar" aria-hidden="true">
+                  <span class="desktop-frame__dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <span id="hero-desktop-title" class="desktop-frame__title">Teacher Map 1.0 — Windows Manager</span>
+                </div>
+                <button
+                  id="hero-desktop-zoom"
+                  type="button"
+                  class="showcase-zoom-trigger"
+                  data-lightbox-src="./assets/screens/manager_home_light.png"
+                  data-lightbox-caption="لوحة المدير الرئيسية على ويندوز — الوضع الفاتح"
+                  aria-label="تكبير معاينة لوحة المدير على ويندوز">
+                  <img
+                    id="hero-desktop-img"
+                    class="desktop-frame__screen"
+                    data-variant-light="./assets/screens/manager_home_light.png"
+                    data-variant-dark="./assets/screens/manager_home_dark.png"
+                    alt="لوحة المدير الرئيسية على ويندوز — الوضع الفاتح"
+                    width="1366"
+                    height="768">
+                </button>
+              </div>
+
+              <div class="hero-phone-overlay">
+                <div class="phone-frame">
+                  <div class="phone-frame__bezel">
+                    <button
+                      id="hero-phone-zoom"
+                      type="button"
+                      class="showcase-zoom-trigger"
+                      data-lightbox-src="./assets/screens/driver_home_light.png"
+                      data-lightbox-caption="شاشة المندوب اليومية على أندرويد — الوضع الفاتح"
+                      aria-label="تكبير معاينة شاشة المندوب على أندرويد">
+                      <img
+                        id="hero-phone-img"
+                        class="phone-frame__screen"
+                        data-variant-light="./assets/screens/driver_home_light.png"
+                        data-variant-dark="./assets/screens/driver_home_dark.png"
+                        alt="شاشة المندوب اليومية على أندرويد — الوضع الفاتح"
+                        width="412"
+                        height="915">
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <script>
+              (function () {
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                var attr = isDark ? 'data-variant-dark' : 'data-variant-light';
+                var pairs = [
+                  ['hero-desktop-img', 'hero-desktop-zoom', isDark ? 'لوحة المدير الرئيسية على ويندوز — الوضع الداكن' : 'لوحة المدير الرئيسية على ويندوز — الوضع الفاتح'],
+                  ['hero-phone-img', 'hero-phone-zoom', isDark ? 'شاشة المندوب اليومية على أندرويد — الوضع الداكن' : 'شاشة المندوب اليومية على أندرويد — الوضع الفاتح']
+                ];
+                for (var i = 0; i < pairs.length; i++) {
+                  var img = document.getElementById(pairs[i][0]);
+                  var zoom = document.getElementById(pairs[i][1]);
+                  if (!img) continue;
+                  var src = img.getAttribute(attr) || img.getAttribute('data-variant-light');
+                  if (src) {
+                    img.setAttribute('src', src);
+                    img.setAttribute('alt', pairs[i][2]);
+                    if (zoom) {
+                      zoom.setAttribute('data-lightbox-src', src);
+                      zoom.setAttribute('data-lightbox-caption', pairs[i][2]);
+                    }
+                  }
+                }
+              })();
+            </script>
+
+            <div class="hero-stage-controls">
+              <div class="hero-stage-pills" role="group" aria-label="تبديل لقطات العرض التفاعلية">
+                <button type="button" class="stage-pill is-active" data-hero-scene="overview" aria-pressed="true">المدير والمندوب</button>
+                <button type="button" class="stage-pill" data-hero-scene="maps" aria-pressed="false">خريطة السويداء</button>
+                <button type="button" class="stage-pill" data-hero-scene="finance" aria-pressed="false">المالية والفوترة</button>
+              </div>
+
+              <button type="button" class="stage-theme-pill" data-theme-toggle aria-pressed="false" aria-label="التبديل إلى الوضع الداكن">
+                <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2"/>
+                  <path d="M12 20v2"/>
+                  <path d="M4.93 4.93l1.41 1.41"/>
+                  <path d="M17.66 17.66l1.41 1.41"/>
+                  <path d="M2 12h2"/>
+                  <path d="M20 12h2"/>
+                  <path d="M6.34 17.66l-1.41 1.41"/>
+                  <path d="M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span data-theme-label>الوضع الداكن</span>
+              </button>
+            </div>
+
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>لقطات حقيقية من التطبيق — اضغط على أي شاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Four Core Pillars Band
+         ==================================================================== -->
+    <section class="pillars-band" aria-label="الركائز الأربع لنظام Teacher Map">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 3 18 3 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">فوترة بلمسة واحدة وطباعة <bdi dir="ltr" class="ltr-iso">58/80mm</bdi></h2>
+              <p class="pillar-desc">إصدار فاتورة بالكرتونة أو الوزن بالكيلوغرام وطباعتها فوراً عبر البلوتوث مع ترويسة وشعار شركتك.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon pillar-icon--amber" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">خرائط السويداء المتجهية دون إنترنت</h2>
+              <p class="pillar-desc">خريطة مدمجة كاملة لمدينة السويداء وقراها وطرقها مع ترقيم المحطات والتوجيه الميداني دون استهلاك بيانات.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                <path d="M21 12h-4a2 2 0 0 0 0 4h4"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">محاسبة ثنائية العملة (<bdi dir="ltr" class="ltr-iso">SYP / USD</bdi>)</h2>
+              <p class="pillar-desc">خزينة مستقلة لليرة السورية والدولار، سعر صرف موحّد، ذمم الزبائن، وتسوية صناديق المندوبين بنهاية اليوم.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon pillar-icon--amber" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+                <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">عمل كامل دون إنترنت ومزامنة تلقائية</h2>
+              <p class="pillar-desc">تُحفظ كل فاتورة وسند قبض محلياً على جهاز المندوب وتتزامن تلقائياً مع السحابة فور عودة التغطية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Six-Card Capabilities Bento Grid (#features)
+         ==================================================================== -->
+    <section id="features" class="section-canvas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>قدرات تشغيلية متكاملة</span>
+          </div>
+          <h2 class="section-title">كل ما تحتاجه شركة التوزيع في منظومة عملية واحدة</h2>
+          <p class="section-lead">
+            صُمّمت كل شاشة في <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> لاختصار وقت المندوب أمام المحل ومنح المدير رؤية مالية وميدانية دقيقة من دون تعقيد.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 (7 cols) -->
+          <article class="bento-card bento-card--span-7 bento-card--featured">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+                  <polyline points="14 2 14 7 19 7"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                  <line x1="8" y1="16" x2="14" y2="16"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">01</span>
+            </div>
+            <h3 class="bento-title">فوترة سريعة بلمسة واحدة للكرتونة والقطعة والوزن والمرتجعات</h3>
+            <p class="bento-desc">
+              شاشة بيع ميدانية سريعة تتيح للمندوب إضافة الكراتين والقطع أو إدخال المواد بالوزن (كغ) ومعالجة مرتجع المبيعات (مر.مبيعات) الصالح أو التالف ضمن نفس الفاتورة. تصدر فاتورة الزبون ببيان تجاري واضح ونظيف يعرض صافي الفاتورة، الرصيد السابق، الرصيد الإجمالي، الدفعة، والرصيد المستحق فقط.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent">كرتونة وقطعة ووزن كغ</span>
+              <span class="feature-chip">مرتجع صالح وتالف</span>
+              <span class="feature-chip">فاتورة زبون نظيفة</span>
+            </div>
+          </article>
+
+          <!-- Card 2 (5 cols) -->
+          <article class="bento-card bento-card--span-5 bento-card--amber">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                  <line x1="8" y1="2" x2="8" y2="18"/>
+                  <line x1="16" y1="6" x2="16" y2="22"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">02</span>
+            </div>
+            <h3 class="bento-title">خرائط السويداء المدمجة وتخطيط خطوط السير الأسبوعية</h3>
+            <p class="bento-desc">
+              خريطة متجهية مدمجة بالكامل داخل التطبيق تغطي مدينة السويداء وقراها وشبكة الطرق دون حاجة للإنترنت. ثبّت مواقع المحلات بدقة، وزّع أيام الأسبوع على المندوبين، وتابع التزام كل مندوب بمحطاته.
+            </p>
+            <p class="bento-callout">
+              البحث السريع عن القرى والمحلات وترتيب المحطات على الطريق يعمل محلياً بسرعة فورية حتى عند انقطاع الإشارة بالكامل.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--amber">خرائط مدمجة دون إنترنت</span>
+              <span class="feature-chip">جدول أسبوعي ذكي</span>
+            </div>
+          </article>
+
+          <!-- Card 3 (5 cols) -->
+          <article class="bento-card bento-card--span-5">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"/>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">03</span>
+            </div>
+            <h3 class="bento-title">خزينة الليرة والدولار، تسويات نهاية اليوم، وأعمار الذمم</h3>
+            <p class="bento-desc">
+              فصل محاسبي دقيق بين مبيعات وتحصيلات الليرة السورية (<bdi dir="ltr" class="ltr-iso">SYP</bdi>) والدولار الأمريكي (<bdi dir="ltr" class="ltr-iso">USD</bdi>) مع إدارة سعر الصرف المعتمد، سندات القبض، تسليم واعتماد صناديق المندوبين بنهاية اليوم، ومتابعة الذمم المتأخرة حسب عمرها.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent">ليرة سورية ودولار</span>
+              <span class="feature-chip">اعتماد صندوق المندوب</span>
+              <span class="feature-chip">أعمار الذمم</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (7 cols) -->
+          <article class="bento-card bento-card--span-7">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 3 18 3 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="7" rx="1"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">04</span>
+            </div>
+            <h3 class="bento-title">طباعة بلوتوث حرارية (<bdi dir="ltr" class="ltr-iso">58/80mm</bdi>) وتقارير <bdi dir="ltr" class="ltr-iso">A4</bdi> وكشوف واتساب</h3>
+            <p class="bento-desc">
+              اطبع الفواتير وسندات القبض مباشرة على طابعات البلوتوث الحرارية بعرض <bdi dir="ltr" class="ltr-iso">58mm</bdi> و<bdi dir="ltr" class="ltr-iso">80mm</bdi> برسم عربي واضح ومتناسق يحمل شعار وترويسة شركتك، وصدّر تقارير الفترة بصيغة <bdi dir="ltr" class="ltr-iso">A4 PDF</bdi> وملفات <bdi dir="ltr" class="ltr-iso">CSV</bdi> مع مشاركة كشوف الحساب للزبون عبر واتساب بلمسة واحدة.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip ltr-iso">58mm / 80mm</span>
+              <span class="feature-chip ltr-iso">A4 PDF / CSV</span>
+              <span class="feature-chip feature-chip--accent">كشوف حساب لواتساب</span>
+            </div>
+          </article>
+
+          <!-- Card 5 (6 cols) -->
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="13" height="10" rx="2"/>
+                  <path d="M6 18h5"/>
+                  <rect x="15" y="9" width="7" height="12" rx="1.8"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">05</span>
+            </div>
+            <h3 class="bento-title">تطبيق أندرويد أصلي، نسخة ويندوز محمولة، ونسخة ويب مباشرة</h3>
+            <p class="bento-desc">
+              يعمل فريق المندوبين عبر تطبيق أندرويد الأصلي (<bdi dir="ltr" class="ltr-iso">APK</bdi>) المدمج بالخرائط والبلوتوث، بينما يدير صاحب الشركة والمحاسب العمل من اللابتوب عبر ملف ويندوز محمول واحد (<bdi dir="ltr" class="ltr-iso">EXE</bdi>) بلا تثبيت مع أيقونة في شريط المهام وتخزين محلي دائم، أو عبر نسخة الويب المباشرة من أي متصفح.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip ltr-iso">Android APK</span>
+              <span class="feature-chip ltr-iso">Windows Portable EXE</span>
+              <span class="feature-chip">نسخة ويب فورية</span>
+            </div>
+          </article>
+
+          <!-- Card 6 (6 cols) -->
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">06</span>
+            </div>
+            <h3 class="bento-title">نسخ احتياطي مشفّر وحماية كاملة لعمليات الميدان</h3>
+            <p class="bento-desc">
+              صدّر نسخة احتياطية مشفّرة لبيانات شركتك في أي وقت، مع حماية تلقائية تمنع تسجيل الخروج قبل رفع الفواتير غير المتزامنة، وتنبيهات فورية للمدير عند تعديل السعر الميداني، وعزل تام بين حسابات الشركة.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent">نسخ احتياطي مشفّر</span>
+              <span class="feature-chip">حماية الفواتير المعلّقة</span>
+              <span class="feature-chip">تنبيه تعديل السعر</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Interactive 6-Tab Real Screenshot Gallery (#showcase)
+         ==================================================================== -->
+    <section id="showcase" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>معاينة حقيقية من داخل التطبيق</span>
+          </div>
+          <h2 class="section-title">واجهات العمل الفعلية على أندرويد وويندوز</h2>
+          <p class="section-lead">
+            تصفّح لقطات حقيقية من <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> في الوضعين الفاتح والداكن. استخدم التبويبات للتنقّل بين شاشات المندوب والمدير، واضغط على أي شاشة لتكبيرها بكامل التفاصيل.
+          </p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="تصنيفات واجهات التطبيق">
+          <button type="button" role="tab" id="tab-driver-home" class="tab-btn" data-showcase="driver-home" aria-selected="true" aria-controls="panel-driver-home" tabindex="0">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+              <path d="M10 18h4"/>
+            </svg>
+            <span>شاشة المندوب</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-driver-pos" class="tab-btn" data-showcase="driver-pos" aria-selected="false" aria-controls="panel-driver-pos" tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+              <polyline points="14 2 14 7 19 7"/>
+              <line x1="9" y1="13" x2="15" y2="13"/>
+              <line x1="12" y1="10" x2="12" y2="16"/>
+            </svg>
+            <span>الفوترة السريعة</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-driver-map" class="tab-btn" data-showcase="driver-map" aria-selected="false" aria-controls="panel-driver-map" tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>الخريطة دون إنترنت</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-manager-home" class="tab-btn" data-showcase="manager-home" aria-selected="false" aria-controls="panel-manager-home" tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+              <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+            <span>لوحة المدير</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-manager-planning" class="tab-btn" data-showcase="manager-planning" aria-selected="false" aria-controls="panel-manager-planning" tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+              <line x1="8" y1="2" x2="8" y2="18"/>
+              <line x1="16" y1="6" x2="16" y2="22"/>
+            </svg>
+            <span>خطوط السير</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-manager-finance" class="tab-btn" data-showcase="manager-finance" aria-selected="false" aria-controls="panel-manager-finance" tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+              <path d="M21 12h-4a2 2 0 0 0 0 4h4"/>
+            </svg>
+            <span>المالية والإعدادات</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Driver Home (Light + Dark) -->
+        <div id="panel-driver-home" class="showcase-panel is-active" role="tabpanel" tabindex="0" aria-labelledby="tab-driver-home" data-showcase-panel="driver-home">
+          <div class="showcase-info">
+            <span class="showcase-tag">واجهة المندوب — أندرويد</span>
+            <h3>محطة العمل الحالية وقائمة الزيارات بوضوح تام</h3>
+            <p>
+              يفتح المندوب صباحه على المحل التالي مباشرة مع الرصيد المستحق، زر «ابدأ الفاتورة» البارز، «توجيه الخريطة»، «سند قبض»، و«بدون مبيعات»، متبوعاً بباقي محطات خط السير المرتّبة.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>مؤشر اتصال حيّ يوضح حالة المزامنة والعمل دون إنترنت بأمان تام.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>عرض فوري لرصيد كل محل بالليرة أو الدولار مع وصول بلمسة واحدة للاتصال أو الفوترة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تبديل فوري بين الوضع الفاتح للعمل تحت الشمس والوضع الداكن المريح للعين.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر شاشة المندوب"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-driver-home"
+              data-variant-zoom="zoom-driver-home">
+              <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="./assets/screens/driver_home_light.png" data-variant-caption="شاشة المندوب اليومية — الوضع الفاتح">الوضع الفاتح</button>
+              <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="./assets/screens/driver_home_dark.png" data-variant-caption="شاشة المندوب اليومية — الوضع الداكن">الوضع الداكن</button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-driver-home" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/driver_home_light.png" data-lightbox-caption="شاشة المندوب اليومية — الوضع الفاتح" aria-label="تكبير لقطة شاشة المندوب">
+              <div class="showcase-phone-frame">
+                <img id="img-driver-home" src="./assets/screens/driver_home_light.png" alt="شاشة المندوب اليومية — الوضع الفاتح" width="412" height="915" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Driver 1-Tap POS -->
+        <div id="panel-driver-pos" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-driver-pos" data-showcase-panel="driver-pos" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">فوترة ميدانية سريعة</span>
+            <h3>إضافة الكراتين ومواد الوزن وحساب الفاتورة في ثوانٍ</h3>
+            <p>
+              شاشة بيع واحدة مصمّمة للعمل بيد واحدة أمام الزبون: بحث فوري وتصنيفات واضحة، أزرار إضافة مباشرة للكرتونة والقطعة، وزر «وزن» مخصّص لمواد الكيلوغرام مع عرض المتاح في السيارة لحظياً.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تبديل مباشر بين الليرة السورية (ل.س) والدولار الأمريكي مع عرض رصيد الزبون السابق.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>دعم كامل لمرتجع المبيعات (مر.مبيعات) الصالح لإعادته للكمية المتاحة أو التالف لعزله محاسبياً.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>شريط سفلي ثابت يعرض صافي الفاتورة مع زر «الدفع والحفظ» والطباعة الفورية عبر البلوتوث.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر شاشة الفوترة السريعة"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-driver-pos"
+              data-variant-zoom="zoom-driver-pos">
+              <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="./assets/screens/driver_pos_light.png" data-variant-caption="شاشة الفوترة السريعة بلمسة واحدة — الوضع الفاتح">الوضع الفاتح</button>
+              <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="./assets/screens/driver_pos_dark.png" data-variant-fallback="./assets/screens/driver_pos_light.png" data-variant-caption="شاشة الفوترة السريعة بلمسة واحدة — الوضع الداكن">الوضع الداكن</button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-driver-pos" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/driver_pos_light.png" data-lightbox-caption="شاشة الفوترة السريعة بلمسة واحدة — الوضع الفاتح" aria-label="تكبير لقطة شاشة الفوترة السريعة">
+              <div class="showcase-phone-frame">
+                <img id="img-driver-pos" src="./assets/screens/driver_pos_light.png" alt="شاشة الفوترة السريعة بلمسة واحدة — الوضع الفاتح" width="412" height="915" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Offline Vector Map (Light + Dark) -->
+        <div id="panel-driver-map" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-driver-map" data-showcase-panel="driver-map" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">خرائط السويداء المدمجة دون إنترنت</span>
+            <h3>توجيه ميداني دقيق ومحطات مرقّمة على شبكة الطرق الحقيقية</h3>
+            <p>
+              تعمل الخريطة المتجهية بالكامل دون إنترنت داخل التطبيق، وتُظهر محطات المندوب المرقّمة على الطرق الفعلية بين السويداء، قنوات، عتيل، سليم، مردك، وشهبا مع بطاقة سفلية لبدء الفاتورة أو الانطلاق فوراً.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>بحث محلي فوري عن أي قرية أو محل مع تمييز المحطة الحالية بشارة ذهبية واضحة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>رسم المسار على شبكة الطرق الحقيقية بالمحافظة مع إبراز الرصيد السابق قبل الدخول للمحل.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>أداء سلس واستهلاك خفيف للبطارية دون الحاجة لتحميل خرائط من الشبكة أثناء الجولة.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر خريطة المندوب"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-driver-map"
+              data-variant-zoom="zoom-driver-map">
+              <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="./assets/screens/driver_map_light.png" data-variant-caption="خريطة السويداء المدمجة دون إنترنت — الوضع الفاتح">الوضع الفاتح</button>
+              <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="./assets/screens/driver_map_dark.png" data-variant-caption="خريطة السويداء المدمجة دون إنترنت — الوضع الداكن">الوضع الداكن</button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-driver-map" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/driver_map_light.png" data-lightbox-caption="خريطة السويداء المدمجة دون إنترنت — الوضع الفاتح" aria-label="تكبير لقطة الخريطة دون إنترنت">
+              <div class="showcase-phone-frame">
+                <img id="img-driver-map" src="./assets/screens/driver_map_light.png" alt="خريطة السويداء المدمجة دون إنترنت — الوضع الفاتح" width="412" height="915" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 4: Manager Dashboard (Light + Dark) -->
+        <div id="panel-manager-home" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-manager-home" data-showcase-panel="manager-home" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">لوحة المدير — ويندوز وأندرويد</span>
+            <h3>نبض العمل اليومي، سعر الصرف، وأحدث الفواتير لحظة بلحظة</h3>
+            <p>
+              تعرض لوحة المدير صافي المبيعات، صافي النقد المحصّل، نسبة التزام خطوط السير، وعدد المندوبين المتصلين، مع اختصار بحث سريع (<bdi dir="ltr" class="ltr-iso">Ctrl+K</bdi>) ووضع القيادة الميداني متى احتجت النزول للشارع بنفسك.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>متابعة فورية لقرارات بانتظارك مثل اعتماد تسويات الصناديق وتنبيهات تعديل الأسعار.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تحديث سعر الصرف المعتمد وإصدار تقرير اليوم وسندات القبض بضغطة واحدة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>واجهة مكتبية مريحة على شاشات اللابتوب مع دعم كامل للوضعين الفاتح والداكن.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر لوحة المدير"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-manager-home"
+              data-variant-zoom="zoom-manager-home">
+              <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="./assets/screens/manager_home_light.png" data-variant-caption="لوحة المدير الرئيسية — الوضع الفاتح">الوضع الفاتح</button>
+              <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="./assets/screens/manager_home_dark.png" data-variant-caption="لوحة المدير الرئيسية — الوضع الداكن">الوضع الداكن</button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-manager-home" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/manager_home_light.png" data-lightbox-caption="لوحة المدير الرئيسية — الوضع الفاتح" aria-label="تكبير لقطة لوحة المدير">
+              <div class="showcase-desktop-frame">
+                <img id="img-manager-home" src="./assets/screens/manager_home_light.png" alt="لوحة المدير الرئيسية — الوضع الفاتح" width="1366" height="768" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 5: Manager Route Planning & Map -->
+        <div id="panel-manager-planning" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-manager-planning" data-showcase-panel="manager-planning" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">تخطيط خطوط السير والميدان</span>
+            <h3>تثبيت المحلات على الخريطة وبناء الجدول الأسبوعي للمندوبين</h3>
+            <p>
+              أضف المحلات بالدبوس الذكي مباشرة على خريطة المحافظة، وصفّ الزبائن حسب المندوب أو اليوم أو الذمم المستحقة أو المحلات التي لم تُزَر اليوم لضمان تغطية شاملة لكل القرى.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تلوين فوري لمحطات كل مندوب على الخريطة لتوزيع المناطق بعدالة ومنع التداخل.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>إدارة حسابات المندوبين ومتابعتهم الميدانية والجدول الأسبوعي من شاشة واحدة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>مزامنة فورية لأي تعديل في خط السير مباشرة إلى هاتف المندوب.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر تخطيط خطوط السير"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-manager-planning"
+              data-variant-zoom="zoom-manager-planning">
+              <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="./assets/screens/manager_planning_light.png" data-variant-caption="تخطيط خطوط السير وتثبيت المحلات على خريطة السويداء — الوضع الفاتح">الوضع الفاتح</button>
+              <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="./assets/screens/manager_planning_dark.png" data-variant-fallback="./assets/screens/manager_planning_light.png" data-variant-caption="تخطيط خطوط السير وتثبيت المحلات على خريطة السويداء — الوضع الداكن">الوضع الداكن</button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-manager-planning" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/manager_planning_light.png" data-lightbox-caption="تخطيط خطوط السير وتثبيت المحلات على خريطة السويداء — الوضع الفاتح" aria-label="تكبير لقطة تخطيط خطوط السير">
+              <div class="showcase-desktop-frame">
+                <img id="img-manager-planning" src="./assets/screens/manager_planning_light.png" alt="تخطيط خطوط السير وتثبيت المحلات على خريطة السويداء — الوضع الفاتح" width="1366" height="768" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 6: Finance, Settings & Offline Login Readiness -->
+        <div id="panel-manager-finance" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-manager-finance" data-showcase-panel="manager-finance" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">المالية، الإعدادات، والجاهزية دون إنترنت</span>
+            <h3>خزينة الليرة والدولار، إعدادات الترويسة، ودخول موحّد آمن</h3>
+            <p>
+              راقب خزينة الليرة السورية وخزينة الدولار وذمم الزبائن لكل عملة، اعتمد تسويات صناديق المندوبين بنهاية اليوم، خصّص ترويسة وشعار شركتك على الفواتير، وجهّز هواتف المندوبين للعمل الكامل دون إنترنت.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تصدير تقارير الفترة بصيغة <bdi dir="ltr" class="ltr-iso">PDF</bdi> و<bdi dir="ltr" class="ltr-iso">CSV</bdi> ومراجعة سجل الفواتير وسندات القبض بدقة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>مؤشر جاهزية الخرائط دون إنترنت، رمز <bdi dir="ltr" class="ltr-iso">QR</bdi> لهواتف المندوبين، وتصدير نسخة احتياطية مشفّرة.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>شاشة دخول واضحة للمدير والمندوب بالوضعين الفاتح والداكن مع تجهيز الخرائط بلمسة واحدة.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="اختيار لقطة من المالية والإعدادات والدخول"
+              data-variant-group
+              data-theme-sync="pair"
+              data-variant-target="img-manager-finance"
+              data-variant-zoom="zoom-manager-finance"
+              data-variant-frame="frame-manager-finance">
+              <button
+                type="button"
+                class="variant-btn is-active"
+                aria-pressed="true"
+                data-variant-frame-type="desktop"
+                data-variant-light="./assets/screens/manager_finance_light.png"
+                data-variant-dark="./assets/screens/manager_finance_dark.png"
+                data-variant-caption="شاشة المالية: خزينة الليرة والدولار وتسويات الصناديق">
+                الخزينة والتسويات
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-frame-type="desktop"
+                data-variant-light="./assets/screens/manager_settings_light.png"
+                data-variant-dark="./assets/screens/manager_settings_dark.png"
+                data-variant-caption="إعدادات الشركة وترويسة الفواتير وجاهزية العمل دون إنترنت">
+                الإعدادات والترويسة
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-frame-type="phone"
+                data-variant-light="./assets/screens/customer_login_light.png"
+                data-variant-dark="./assets/screens/customer_login_dark.png"
+                data-variant-caption="شاشة تسجيل الدخول وتجهيز الخرائط دون إنترنت">
+                شاشة الدخول
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-manager-finance" type="button" class="showcase-zoom-trigger" data-lightbox-src="./assets/screens/manager_finance_light.png" data-lightbox-caption="شاشة المالية: خزينة الليرة والدولار وتسويات الصناديق" aria-label="تكبير لقطة المالية والإعدادات">
+              <div id="frame-manager-finance" class="showcase-desktop-frame">
+                <img id="img-manager-finance" src="./assets/screens/manager_finance_light.png" alt="شاشة المالية: خزينة الليرة والدولار وتسويات الصناديق" width="1366" height="768" loading="lazy">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Driver vs Manager Capability Matrix (#roles)
+         ==================================================================== -->
+    <section id="roles" class="section-canvas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>فصل صلاحيات واضح ومحكم</span>
+          </div>
+          <h2 class="section-title">واجهة المدير مقابل واجهة المندوب الميداني</h2>
+          <p class="section-lead">
+            يحصل كل دور على الأدوات التي يحتاجها بالضبط: تحكم مالي وإداري كامل للمدير من اللابتوب أو الموبايل، وواجهة سريعة ومعزولة للمندوب تركّز على البيع والتحصيل والالتزام بخط السير.
+          </p>
+        </div>
+
+        <div class="roles-summary-bar">
+          <div class="role-banner role-banner--manager">
+            <div class="role-banner__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <path d="M8 20h8"/>
+                <path d="M12 16v4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>لوحة المدير (ويندوز وأندرويد والويب)</h3>
+              <p>متابعة الفريق، تخطيط خطوط السير، ضبط سعر الصرف والأسعار، اعتماد تسويات نهاية اليوم، إصدار تقارير <bdi dir="ltr" class="ltr-iso">A4</bdi>، والنسخ الاحتياطي المشفّر.</p>
+            </div>
+          </div>
+
+          <div class="role-banner role-banner--driver">
+            <div class="role-banner__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                <path d="M10 18h4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>واجهة المندوب الميداني (أندرويد)</h3>
+              <p>فوترة بلمسة واحدة، طباعة بلوتوث فورية، خريطة مدمجة لمحطات اليوم دون إنترنت، سندات قبض، وتسليم الصندوق اليومي بعزل مالي كامل.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-card">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">المهمة والصلاحية</th>
+                <th scope="col">المدير</th>
+                <th scope="col">المندوب الميداني</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">الفوترة السريعة بلمسة واحدة، المرتجعات، وسندات القبض</span>
+                  <span class="matrix-feature-sub">إصدار فواتير الكرتونة والوزن (كغ) ومرتجع المبيعات والعمل دون إنترنت</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>متاح عبر وضع القيادة الميداني</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>واجهة يومية مخصّصة وسريعة</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">الخريطة المدمجة دون إنترنت وخطوط السير الأسبوعية</span>
+                  <span class="matrix-feature-sub">تثبيت المحلات على خريطة السويداء وتوزيع جدول الزيارات لكل يوم</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>تخطيط وتوزيع كامل</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>محطات اليوم والتوجيه فقط</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">طباعة بلوتوث حرارية (<bdi dir="ltr" class="ltr-iso">58/80mm</bdi>) ومشاركة كشف واتساب</span>
+                  <span class="matrix-feature-sub">طباعة الإيصال للزبون فوراً ومشاركة نص الفاتورة عبر واتساب</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>طباعة حرارية وتقارير <bdi dir="ltr" class="ltr-iso">A4</bdi></span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--allow">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>طباعة حرارية ومشاركة فورية</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">خزينة الليرة والدولار، سعر الصرف، واعتماد تسويات نهاية اليوم</span>
+                  <span class="matrix-feature-sub">مطابقة مقبوضات كل مندوب وإغلاق الصندوق اليومي وأعمار الذمم</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--manager-only">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>اعتماد وتحكم شامل</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--blocked">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>إرسال صندوق اليوم فقط</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">متابعة الفريق المباشرة وتنبيهات تعديل الأسعار</span>
+                  <span class="matrix-feature-sub">مراقبة التزام خطوط السير وتدقيق أي فرق عن السعر الرسمي للمادة</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--manager-only">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالمدير</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--blocked">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>محجوب كلياً</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">إدارة المواد، قوائم الأسعار، وحسابات المندوبين</span>
+                  <span class="matrix-feature-sub">تعديل الأصناف والأسعار، إضافة مندوبين، أو إيقاف حساب فوري</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--manager-only">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>إدارة كاملة</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--blocked">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>غير مصرّح</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">ترويسة الشركة، تقارير <bdi dir="ltr" class="ltr-iso">A4 / CSV</bdi>، والنسخ الاحتياطي المشفّر</span>
+                  <span class="matrix-feature-sub">ضبط شعار وهاتف الفواتير وتصدير السجلات والنسخ الاحتياطية</span>
+                </td>
+                <td data-col-label="المدير">
+                  <span class="status-badge status-badge--manager-only">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالمدير</span>
+                  </span>
+                </td>
+                <td data-col-label="المندوب الميداني">
+                  <span class="status-badge status-badge--blocked">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>معزول كلياً</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Dual Direct Download Cards + Web Launch + 3-Step Install Guides (#download)
+         ==================================================================== -->
+    <section id="download" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>التحميل الرسمي المباشر</span>
+          </div>
+          <h2 class="section-title">حمّل <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> — الإصدار <bdi dir="ltr" class="ltr-iso" data-meta="version">1.0</bdi></h2>
+          <p class="section-lead">
+            نسخ رسمية موقّعة ومفحوصة متاحة للتحميل المباشر من نفس الموقع لأجهزة أندرويد وويندوز، مع بصمة <bdi dir="ltr" class="ltr-iso">SHA-256</bdi> للتحقق من سلامة الملفات.
+          </p>
+        </div>
+
+        <div class="download-cards-grid">
+          <!-- Android APK Download Card -->
+          <article class="download-card">
+            <div class="download-card__head">
+              <div class="platform-icon-box" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                  <path d="M10 18h4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-card__title">تطبيق الموبايل — أندرويد (<bdi dir="ltr" class="ltr-iso">APK</bdi>)</h3>
+                <p class="download-card__filename mono-code" data-android="fileName">TeacherMap_v1.0.apk</p>
+              </div>
+            </div>
+
+            <div class="specs-row">
+              <div class="spec-box">
+                <span class="spec-box__label">الإصدار</span>
+                <span class="spec-box__value ltr-iso" data-meta="version">1.0</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">التوافق</span>
+                <span class="spec-box__value ltr-iso" data-android="minOs">Android 8.0 - 15</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">الحجم</span>
+                <span class="spec-box__value ltr-iso" data-android="sizeLabel">8.50 MB</span>
+              </div>
+            </div>
+
+            <div class="download-card__trust">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span>نسخة أندرويد رسمية موقّعة مع خرائط السويداء المدمجة وطباعة البلوتوث</span>
+            </div>
+
+            <div class="sha-bar">
+              <div class="sha-bar__meta">
+                <span class="sha-bar__label">بصمة التحقق <bdi dir="ltr" class="ltr-iso">SHA-256</bdi></span>
+                <bdi dir="ltr" class="sha-bar__hash mono-code" data-android="sha256" title="d9b7ed79abc7993673e3a26ea29302b78c8e74dbf89566b97066debe477f6f13">d9b7ed79abc7...debe477f6f13</bdi>
+              </div>
+              <button
+                type="button"
+                class="copy-sha-btn"
+                data-copy-sha="android"
+                data-sha-full="d9b7ed79abc7993673e3a26ea29302b78c8e74dbf89566b97066debe477f6f13"
+                aria-disabled="false"
+                aria-label="نسخ بصمة SHA-256 لنسخة الأندرويد">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-copy-label>نسخ</span>
+              </button>
+            </div>
+            <p class="sha-copy-error" data-copy-error="android" role="alert" hidden></p>
+
+            <a
+              href="./downloads/TeacherMap_v1.0.apk"
+              download="TeacherMap_v1.0.apk"
+              data-download-link="android"
+              class="btn btn-primary download-card__cta">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span>تحميل للموبايل — أندرويد <bdi dir="ltr" class="ltr-iso">APK</bdi></span>
+            </a>
+          </article>
+
+          <!-- Windows Portable EXE Download Card -->
+          <article class="download-card download-card--windows">
+            <div class="download-card__head">
+              <div class="platform-icon-box" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M8 20h8"/>
+                  <path d="M12 16v4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-card__title">نسخة اللابتوب — ويندوز محمولة (<bdi dir="ltr" class="ltr-iso">EXE</bdi>)</h3>
+                <p class="download-card__filename mono-code" data-windows="fileName">TeacherMap_v1.0_x64.exe</p>
+              </div>
+            </div>
+
+            <div class="specs-row">
+              <div class="spec-box">
+                <span class="spec-box__label">الإصدار</span>
+                <span class="spec-box__value ltr-iso" data-meta="version">1.0</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">التوافق</span>
+                <span class="spec-box__value ltr-iso" data-windows="minOs">Windows 7 SP1 - 11 (x64)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">الحجم</span>
+                <span class="spec-box__value ltr-iso" data-windows="sizeLabel">14.35 MB</span>
+              </div>
+            </div>
+
+            <div class="download-card__trust">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span data-windows="defenderTrust">ملف محمول واحد بلا تثبيت · مفحوص بـ <bdi dir="ltr" class="ltr-iso">Microsoft Defender</bdi> (<bdi dir="ltr" class="ltr-iso">0</bdi> تهديدات)</span>
+            </div>
+
+            <div class="sha-bar">
+              <div class="sha-bar__meta">
+                <span class="sha-bar__label">بصمة التحقق <bdi dir="ltr" class="ltr-iso">SHA-256</bdi></span>
+                <bdi dir="ltr" class="sha-bar__hash mono-code" data-windows="sha256" title="9557fe8cc041e8bfa3ede6e653a9cb24750209f06a9cff419219a7b229782c08">9557fe8cc041...a7b229782c08</bdi>
+              </div>
+              <button
+                type="button"
+                class="copy-sha-btn"
+                data-copy-sha="windows"
+                data-sha-full="9557fe8cc041e8bfa3ede6e653a9cb24750209f06a9cff419219a7b229782c08"
+                aria-disabled="false"
+                aria-label="نسخ بصمة SHA-256 لنسخة الويندوز">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-copy-label>نسخ</span>
+              </button>
+            </div>
+            <p class="sha-copy-error" data-copy-error="windows" role="alert" hidden></p>
+
+            <a
+              href="./downloads/TeacherMap_v1.0_x64.exe"
+              download="TeacherMap_v1.0_x64.exe"
+              data-download-link="windows"
+              class="btn btn-dark-solid download-card__cta">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span>تحميل للابتوب — ويندوز <bdi dir="ltr" class="ltr-iso">EXE</bdi></span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Direct Web Launch Bar -->
+        <div class="web-launch-bar">
+          <div class="web-launch-bar__info">
+            <div class="web-launch-bar__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="web-launch-bar__title">تريد الدخول فوراً من المتصفح دون تحميل؟</h3>
+              <p class="web-launch-bar__desc">
+                افتح نسخة الويب المباشرة على <bdi dir="ltr" class="mono-code">https://teacher-map.pages.dev</bdi> للعمل الفوري بنفس الحساب والبيانات السحابية المتزامنة.
+              </p>
+            </div>
+          </div>
+          <a href="https://teacher-map.pages.dev" target="_blank" rel="noopener noreferrer" data-web-link class="btn btn-secondary">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>فتح نسخة الويب المباشرة</span>
+          </a>
+        </div>
+
+        <!-- 3-Step Android APK & 3-Step Windows Portable EXE Installation Guides -->
+        <div class="install-guides-grid">
+          <article class="install-guide-card">
+            <h3 class="install-guide-card__title">تثبيت نسخة أندرويد (<bdi dir="ltr" class="ltr-iso">APK</bdi>) في <bdi dir="ltr" class="ltr-iso">3</bdi> خطوات</h3>
+            <ol class="install-steps-list">
+              <li>
+                <span class="install-step-num ltr-iso">01</span>
+                <span>اضغط على زر تحميل نسخة الأندرويد أعلاه لحفظ ملف <bdi dir="ltr" class="mono-code" data-android="fileName">TeacherMap_v1.0.apk</bdi> مباشرة على هاتف المندوب أو المدير.</span>
+              </li>
+              <li>
+                <span class="install-step-num ltr-iso">02</span>
+                <span>افتح الملف المحمّل؛ وإذا طلب نظام أندرويد الإذن، فعّل خيار <strong>السماح من هذا المصدر</strong> مرة واحدة ثم اضغط <strong>تثبيت</strong>.</span>
+              </li>
+              <li>
+                <span class="install-step-num ltr-iso">03</span>
+                <span>افتح التطبيق وسجّل الدخول بالإنترنت لأول مرة بحساب الشركة لتتزامن قائمة المواد والزبائن وخرائط السويداء محلياً، وبعدها يعمل التطبيق بالكامل دون إنترنت.</span>
+              </li>
+            </ol>
+            <div class="install-callout">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span><strong>طباعة البلوتوث:</strong> اقترن بطابعة البلوتوث الحرارية (<bdi dir="ltr" class="ltr-iso">58mm</bdi> أو <bdi dir="ltr" class="ltr-iso">80mm</bdi>) مرة واحدة من إعدادات الهاتف ليطبع التطبيق فواتيرك فوراً دون إنترنت.</span>
+            </div>
+          </article>
+
+          <article class="install-guide-card">
+            <h3 class="install-guide-card__title">تشغيل نسخة ويندوز المحمولة (<bdi dir="ltr" class="ltr-iso">EXE</bdi>) في <bdi dir="ltr" class="ltr-iso">3</bdi> خطوات</h3>
+            <ol class="install-steps-list">
+              <li>
+                <span class="install-step-num ltr-iso">01</span>
+                <span>حمّل ملف <bdi dir="ltr" class="mono-code" data-windows="fileName">TeacherMap_v1.0_x64.exe</bdi> وضعه على سطح المكتب أو في مجلد عملك — النسخة <strong>محمولة بالكامل</strong> ولا تحتاج إلى برنامج تثبيت.</span>
+              </li>
+              <li>
+                <span class="install-step-num ltr-iso">02</span>
+                <span>انقر نقراً مزدوجاً لتشغيل البرنامج. إذا ظهرت نافذة الحماية <bdi dir="ltr" class="ltr-iso">Windows SmartScreen</bdi>، اضغط <strong>معلومات إضافية (<bdi dir="ltr" class="ltr-iso">More info</bdi>)</strong> ثم <strong>تشغيل على أي حال (<bdi dir="ltr" class="ltr-iso">Run anyway</bdi>)</strong>.</span>
+              </li>
+              <li>
+                <span class="install-step-num ltr-iso">03</span>
+                <span>تُحفظ جلسة دخولك وبياناتك المحلية والخرائط بأمان دائم في مجلد <bdi dir="ltr" class="mono-code">%LOCALAPPDATA%\TeacherMap</bdi> مع أيقونة سريعة في شريط المهام تتيح <strong>فتح Teacher Map</strong> أو <strong>خروج</strong>.</span>
+              </li>
+            </ol>
+            <div class="install-callout">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span><strong>جاهزية فورية بلا إعدادات:</strong> يعمل البرنامج محلياً على منفذ خاص بالجهاز فقط دون أي تنبيهات جدار حماية، وتبقى جميع بياناتك محفوظة بعد إغلاق النافذة وإعادة التشغيل.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Executive FAQ Accordion (#faq)
+         ==================================================================== -->
+    <section id="faq" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>إجابات واضحة ومباشرة</span>
+          </div>
+          <h2 class="section-title">الأسئلة الشائعة</h2>
+          <p class="section-lead">
+            أبرز الاستفسارات حول العمل دون إنترنت، الفروقات بين أندرويد وويندوز والويب، الطباعة الحرارية، ومحاسبة الليرة والدولار.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span>هل يعمل <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> فعلاً دون إنترنت في القرى ومناطق ضعف التغطية؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a1" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  نعم بالكامل. بعد تسجيل الدخول الأول لتنزيل قائمة المواد والزبائن، يملك المندوب خريطة السويداء المتجهية المدمجة، خطوط السير، إصدار الفواتير، تسجيل المرتجعات وسندات القبض، والطباعة عبر البلوتوث دون أي إنترنت. وتُحفظ العمليات في صندوق مزامنة محلي آمن لتُرفع تلقائياً إلى لوحة المدير فور عودة الإشارة.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span>ما الفرق بين تطبيق أندرويد (<bdi dir="ltr" class="ltr-iso">APK</bdi>) ونسخة ويندوز (<bdi dir="ltr" class="ltr-iso">EXE</bdi>) ونسخة الويب المباشرة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a2" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  الثلاثة يتصلون بنفس حساب شركتك وبياناتك لحظياً: تطبيق أندرويد (<bdi dir="ltr" class="ltr-iso">APK</bdi>) مثالي للمندوبين والمدير أثناء التنقل مع دعم مباشر لطابعات البلوتوث والخرائط المدمجة، ونسخة ويندوز المحمولة (<bdi dir="ltr" class="ltr-iso">EXE</bdi>) تمنح المدير والمحاسب تطبيق سطح مكتب مستقلاً وخرائط مدمجة دون تثبيت، بينما تتيح نسخة الويب المباشرة (<bdi dir="ltr" class="ltr-iso">teacher-map.pages.dev</bdi>) فتح النظام فوراً من أي متصفح حديث.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span>هل تُحفظ بياناتي وجلسة دخولي في نسخة ويندوز المحمولة بعد إغلاق النافذة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a3" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  نعم. تحتفظ نسخة ويندوز المحمولة بملف تخزين محلي مخصّص ودائم داخل <bdi dir="ltr" class="mono-code">%LOCALAPPDATA%\TeacherMap</bdi> يحفظ جلسة تسجيل الدخول، قاعدة البيانات المحلية، والخرائط حتى بعد إغلاق البرنامج أو إعادة تشغيل الكمبيوتر، كما توفّر أيقونة في شريط المهام لإعادة فتح النافذة أو إغلاقها بنظافة.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span>ما هي طابعات البلوتوث الحرارية والتقارير المكتبية المدعومة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a4" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  يدعم النظام أغلب طابعات البلوتوث الحرارية بعرض <bdi dir="ltr" class="ltr-iso">58mm</bdi> و<bdi dir="ltr" class="ltr-iso">80mm</bdi> بطباعة رسومية عربية واضحة بلا تقطيع في الأحرف مع شعار وترويسة الشركة. ومن لوحة المدير يمكنك طباعة تقارير الفترة واليوم وكشوف الحساب بصيغة <bdi dir="ltr" class="ltr-iso">A4 PDF</bdi> وتصدير الفواتير بملفات <bdi dir="ltr" class="ltr-iso">CSV</bdi>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+              <span>كيف يدير النظام العملتين (الليرة السورية والدولار) وتغيّر سعر الصرف؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a5" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  يفصل <bdi dir="ltr" class="ltr-iso">Teacher Map</bdi> بين خزينة الليرة السورية (<bdi dir="ltr" class="ltr-iso">SYP</bdi>) وخزينة الدولار الأمريكي (<bdi dir="ltr" class="ltr-iso">USD</bdi>) وذمم كل عملة على حدة دون خلط محاسبي، مع إمكانية تحديث سعر الصرف المعتمد من شريط المدير العلوي في أي لحظة ليصل تلقائياً إلى فريق العمل.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a6">
+              <span>كيف أحصل على حساب لشركتي وأبدأ بتجهيز المندوبين والمواد؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a6" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  بعد تحميل النسخة المناسبة لجهازك، تواصل معنا مباشرة عبر واتساب على الرقم <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="faq-inline-link ltr-iso">+963 997 804 468</a> لنجهّز حساب شركتك ونساعدك في إعداد قائمة المواد وحسابات المندوبين وترويسة الفواتير خلال دقائق.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. Developer WhatsApp CTA Band
+         ==================================================================== -->
+    <section class="cta-banner-section" aria-label="التواصل والدعم المباشر">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>تجهيز ودعم فني مباشر</span>
+            </div>
+            <h2 class="cta-banner__title">جاهز لتنظيم عمل شركتك وفريق المندوبين اليوم؟</h2>
+            <p class="cta-banner__desc">
+              تواصل معنا عبر واتساب أو الاتصال المباشر لتجهيز حساب شركتك، ضبط طابعات البلوتوث الحرارية، والإجابة عن أي استفسار تقني أو تجاري.
+            </p>
+          </div>
+
+          <div class="cta-banner__actions">
+            <div class="cta-banner__owner">داني هيثم البيطار</div>
+            <div class="cta-banner__team">فريق تيتشر الإبداعي · تطوير وبرمجة ودعم مباشر</div>
+
+            <a
+              href="https://wa.me/963997804468?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20Teacher%20Map%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%201.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+              aria-label="تواصل عبر واتساب على الرقم +963 997 804 468">
+              <span class="wa-main">
+                <span class="wa-badge" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                  </svg>
+                </span>
+                <span>تواصل عبر واتساب</span>
+              </span>
+              <bdi dir="ltr" class="btn-whatsapp-phone ltr-iso">+963 997 804 468</bdi>
+            </a>
+
+            <a href="tel:+963997804468" class="btn btn-secondary">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>اتصال مباشر <bdi dir="ltr" class="ltr-iso">+963 997 804 468</bdi></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Executive Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-lockup" aria-label="العودة إلى الأعلى">
+            <img
+              class="brand-lockup__mark"
+              src="./assets/brand/logo-a.svg"
+              alt=""
+              width="38"
+              height="38">
+            <span class="brand-lockup__text">
+              <bdi dir="ltr" class="brand-lockup__name ltr-iso">Teacher Map</bdi>
+              <span class="brand-lockup__sub">نظام التوزيع والمحاسبة — الإصدار <bdi dir="ltr" class="ltr-iso" data-meta="version">1.0</bdi></span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            منظومة متكاملة لإدارة التوزيع الميداني والمحاسبة بالليرة السورية والدولار، مع خرائط السويداء المدمجة وطباعة البلوتوث الحرارية وعمل كامل دون إنترنت على أندرويد وويندوز.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">أقسام الموقع</h2>
+          <ul class="footer-links">
+            <li><a href="#features">المزايا</a></li>
+            <li><a href="#showcase">الواجهات الحقيقية</a></li>
+            <li><a href="#roles">المدير والمندوب</a></li>
+            <li><a href="#download">التحميل والتثبيت</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-card">
+          <h2 class="footer-col-title">الدعم الفني وطلب الحساب</h2>
+          <p>داني هيثم البيطار · فريق تيتشر الإبداعي — تواصل مباشر عبر واتساب لتجهيز شركتك والدعم الفني.</p>
+          <a
+            href="https://wa.me/963997804468"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+            aria-label="تواصل عبر واتساب على الرقم +963 997 804 468">
+            <span class="wa-main">
+              <span class="wa-badge" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                </svg>
+              </span>
+              <span>واتساب الدعم الفني</span>
+            </span>
+            <bdi dir="ltr" class="btn-whatsapp-phone ltr-iso">+963 997 804 468</bdi>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-credits">
+          <span>تطوير وبرمجة: داني هيثم البيطار · فريق تيتشر الإبداعي</span>
+        </div>
+        <div><bdi dir="ltr" class="ltr-iso">© 2026 Teacher Map</bdi></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Accessible RTL Lightbox Modal
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <h2 id="lightbox-caption" class="lightbox__caption">معاينة مكبّرة</h2>
+        <button id="lightbox-close" type="button" class="lightbox__close" aria-label="إغلاق المعاينة">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox__body">
+        <img id="lightbox-img" class="lightbox__img" alt="معاينة مكبّرة" hidden>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>
