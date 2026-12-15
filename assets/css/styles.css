@@ -950,6 +950,26 @@ ol {
   flex-shrink: 0;
 }
 
+.hero-web-link--wa {
+  background-color: var(--tm-wa-bg);
+  border-color: var(--tm-brand-border);
+  color: var(--tm-brand-text);
+}
+
+.hero-web-link--wa svg {
+  color: var(--tm-wa-badge-bg);
+}
+
+[data-theme="dark"] .hero-web-link--wa svg {
+  color: #4ADE80;
+}
+
+.hero-web-link--wa:hover {
+  background-color: var(--tm-wa-hover-bg);
+  border-color: var(--tm-wa-hover-border);
+  color: var(--tm-ink);
+}
+
 /* Release Trust Strip */
 .hero-trust-card {
   background-color: var(--tm-card);
@@ -2027,6 +2047,141 @@ ol {
   flex-shrink: 0;
 }
 
+/* 3-Step Quick Onboarding Strip Above Download Cards */
+.quickstart-strip {
+  background-color: var(--tm-card);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--tm-card-shadow);
+}
+
+.quickstart-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.quickstart-strip__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tm-ink);
+}
+
+.quickstart-strip__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--tm-brand-soft);
+  border: 1px solid var(--tm-brand-border);
+  color: var(--tm-brand-text);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.quickstart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quickstart-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background-color: var(--tm-card-alt);
+  border: 1px solid var(--tm-border);
+}
+
+.quickstart-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background-color: var(--tm-brand-soft);
+  border: 1px solid var(--tm-brand-border);
+  color: var(--tm-brand-text);
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.quickstart-step__body {
+  min-width: 0;
+}
+
+.quickstart-step__heading {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--tm-ink);
+  margin-bottom: 4px;
+}
+
+.quickstart-step__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--tm-ink-secondary);
+}
+
+.quickstart-step__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-top: 8px;
+  border-radius: var(--radius-md);
+  background-color: var(--tm-wa-bg);
+  border: 1px solid var(--tm-brand-border);
+  color: var(--tm-brand-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.quickstart-step__link svg {
+  width: 15px;
+  height: 15px;
+  color: var(--tm-wa-badge-bg);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .quickstart-step__link svg {
+  color: #4ADE80;
+}
+
+.quickstart-step__link:hover {
+  background-color: var(--tm-wa-hover-bg);
+  border-color: var(--tm-wa-hover-border);
+  color: var(--tm-ink);
+}
+
+.download-card__hint {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--tm-well);
+  border: 1px solid var(--tm-border);
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--tm-ink-secondary);
+}
+
 .download-card__cta {
   margin-top: auto;
   width: 100%;
@@ -2778,6 +2933,33 @@ ol {
     padding: 10px 14px;
   }
 
+  .quickstart-strip {
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+
+  .quickstart-strip__head {
+    margin-bottom: 10px;
+  }
+
+  .quickstart-step {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .quickstart-step__desc {
+    line-height: 1.5;
+  }
+
+  .quickstart-step__link {
+    margin-top: 6px;
+  }
+
+  .quickstart-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
   .dual-device-stage {
     padding-bottom: 30px;
   }
@@ -2990,6 +3172,10 @@ ol {
     font-size: 12px;
     padding: 6px 12px;
     border-radius: var(--radius-md);
+  }
+
+  .quickstart-strip__tag {
+    display: none;
   }
 
   .btn {
